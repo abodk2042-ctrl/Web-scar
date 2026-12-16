@@ -1,0 +1,303 @@
+{
+  "entities": {
+    "SiteConfig": {
+      "title": "SiteConfig",
+      "description": "Public profile configuration, live Discord/YouTube sync identifiers, and full visual customization settings for the SCAR7 landing page.",
+      "type": "object",
+      "properties": {
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Main display title shown on the profile."
+        },
+        "bioLine1": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80,
+          "description": "First line of the bio subtitle."
+        },
+        "bioLine2": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80,
+          "description": "Second line of the bio subtitle."
+        },
+        "location": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40,
+          "description": "Location label shown beneath the bio."
+        },
+        "avatarUrl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500,
+          "description": "Profile avatar URL or local asset path."
+        },
+        "avatarShape": {
+          "type": "string",
+          "enum": ["circle", "squircle", "square"],
+          "description": "Avatar frame shape."
+        },
+        "discordUsername": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Discord handle displayed on the presence card."
+        },
+        "discordUserId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 32,
+          "pattern": "^([0-9]{15,22})?$",
+          "description": "Optional numeric Discord User ID for live presence sync."
+        },
+        "discordStatus": {
+          "type": "string",
+          "enum": ["dnd", "online", "idle", "offline"],
+          "description": "Fallback Discord presence indicator."
+        },
+        "activityLine1": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 60,
+          "description": "Fallback first activity line on the presence card."
+        },
+        "activityLine2": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 60,
+          "description": "Fallback second activity line on the presence card."
+        },
+        "presenceIconMode": {
+          "type": "string",
+          "enum": ["auto", "oneclient", "minecraft", "scar7", "custom"],
+          "description": "Right-hand presence badge icon mode."
+        },
+        "presenceCustomIconUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500,
+          "description": "Optional custom presence icon URL."
+        },
+        "youtubeHandle": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 60,
+          "description": "YouTube channel handle or UC channel ID for auto-syncing latest 3 videos."
+        },
+        "showYoutubeFeed": {
+          "type": "boolean",
+          "description": "Whether to display the automatic latest 3 YouTube videos section."
+        },
+        "backdropTheme": {
+          "type": "string",
+          "enum": ["night_road", "crimson_drift", "amber_street", "obsidian_mist"],
+          "description": "Atmospheric backdrop preset."
+        },
+        "backgroundUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500,
+          "description": "Optional custom background image URL."
+        },
+        "backgroundBlur": {
+          "type": "string",
+          "enum": ["none", "soft", "medium", "heavy"],
+          "description": "Blur amount applied to custom background image."
+        },
+        "accentColor": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 7,
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "description": "Primary hex accent color for glows and highlights."
+        },
+        "cardStyle": {
+          "type": "string",
+          "enum": ["glass", "solid", "outline", "neon"],
+          "description": "Visual style of the profile and showcase cards."
+        },
+        "cardRadius": {
+          "type": "string",
+          "enum": ["sharp", "smooth", "pill"],
+          "description": "Corner roundness preset for cards."
+        },
+        "iconStyle": {
+          "type": "string",
+          "enum": ["glow", "boxed", "labeled"],
+          "description": "Presentation style for social link icons."
+        },
+        "glowIntensity": {
+          "type": "string",
+          "enum": ["subtle", "medium", "high"],
+          "description": "White glow intensity for title and social icons."
+        },
+        "audioUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 300,
+          "description": "Optional background audio MP3 URL."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last update."
+        }
+      },
+      "required": [
+        "displayName",
+        "bioLine1",
+        "bioLine2",
+        "location",
+        "avatarUrl",
+        "avatarShape",
+        "discordUsername",
+        "discordUserId",
+        "discordStatus",
+        "activityLine1",
+        "activityLine2",
+        "presenceIconMode",
+        "presenceCustomIconUrl",
+        "youtubeHandle",
+        "showYoutubeFeed",
+        "backdropTheme",
+        "backgroundUrl",
+        "backgroundBlur",
+        "accentColor",
+        "cardStyle",
+        "cardRadius",
+        "iconStyle",
+        "glowIntensity",
+        "audioUrl",
+        "updatedAt"
+      ]
+    },
+    "SocialLink": {
+      "title": "SocialLink",
+      "description": "Published social media or server link item displayed on the SCAR7 profile.",
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Accessible display label for the link."
+        },
+        "platform": {
+          "type": "string",
+          "enum": [
+            "discord",
+            "tiktok",
+            "youtube",
+            "kick",
+            "twitch",
+            "instagram",
+            "x",
+            "telegram",
+            "snapchat",
+            "spotify",
+            "github",
+            "steam",
+            "website"
+          ],
+          "description": "Icon platform identifier."
+        },
+        "url": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 300,
+          "pattern": "^https?://.+",
+          "description": "Destination HTTPS/HTTP URL."
+        },
+        "customIconUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 300,
+          "description": "Optional custom icon URL overriding the platform vector icon."
+        },
+        "iconColor": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 7,
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "description": "Optional hex color override for this social icon."
+        },
+        "order": {
+          "type": "number",
+          "description": "Display sort index."
+        },
+        "enabled": {
+          "type": "boolean",
+          "description": "Whether the link is visible on the public page."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": ["label", "platform", "url", "order", "enabled", "createdAt", "updatedAt"]
+    },
+    "SiteMetric": {
+      "title": "SiteMetric",
+      "description": "Public profile view counter document.",
+      "type": "object",
+      "properties": {
+        "count": {
+          "type": "number",
+          "description": "Total profile views."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last increment."
+        }
+      },
+      "required": ["count", "updatedAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized admin UID entry for managing siteConfig and socialLinks.",
+      "type": "object",
+      "properties": {
+        "note": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 100,
+          "description": "Optional label for the admin account."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when admin access was granted."
+        }
+      },
+      "required": ["createdAt"]
+    }
+  },
+  "firestore": {
+    "/siteConfig/{configId}": {
+      "schema": { "$ref": "#/entities/SiteConfig" },
+      "description": "Stores the public profile configuration document ('main')."
+    },
+    "/socialLinks/{linkId}": {
+      "schema": { "$ref": "#/entities/SocialLink" },
+      "description": "Stores published social and server links displayed on the profile."
+    },
+    "/siteMetrics/{metricId}": {
+      "schema": { "$ref": "#/entities/SiteMetric" },
+      "description": "Stores the profile view counter document ('views')."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Stores authorized admin UIDs for role-based access control."
+    }
+  }
+}

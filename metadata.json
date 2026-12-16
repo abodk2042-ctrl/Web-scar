@@ -1,0 +1,8 @@
+{
+  "name": "SCAR7 — Official Social Hub",
+  "description": "Official creator profile and social links hub for SCAR7 featuring YouTube, TikTok, and Discord.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
